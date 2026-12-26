@@ -1,0 +1,669 @@
+[
+  {
+    "id": "tab_iot_dht11",
+    "type": "tab",
+    "label": "Monitoring ESP32 DHT11 (MQTT)",
+    "disabled": false,
+    "info": "Dashboard Full-Screen Monitoring Suhu & Kelembapan ESP32 DHT11 via MQTT (Zero-Scroll Cockpit Layout)"
+  },
+  {
+    "id": "cfg_mqtt_hivemq",
+    "type": "mqtt-broker",
+    "name": "HiveMQ Public Broker",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "cfg_ui_base",
+    "type": "ui-base",
+    "name": "Smart IoT Monitor",
+    "path": "/dashboard",
+    "appIcon": "mdi-chip",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "none",
+    "navigationStyle": "none",
+    "titleBarStyle": "hidden",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 2,
+    "showDisconnectNotification": true,
+    "allowInstall": true,
+    "allowDebugView": true
+  },
+  {
+    "id": "cfg_ui_theme",
+    "type": "ui-theme",
+    "name": "Full-Screen Slate IoT Theme",
+    "colors": {
+      "surface": "#0f172a",
+      "primary": "#0284c7",
+      "bgPage": "#eef2f6",
+      "groupBg": "#ffffff",
+      "groupOutline": "#dbe3ee"
+    },
+    "sizes": {
+      "density": "compact",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "14px",
+      "widgetGap": "8px"
+    }
+  },
+  {
+    "id": "cfg_ui_page",
+    "type": "ui-page",
+    "name": "ESP32 Smart Environment Monitor",
+    "ui": "cfg_ui_base",
+    "path": "/monitoring",
+    "icon": "mdi-view-dashboard-variant",
+    "layout": "grid",
+    "theme": "cfg_ui_theme",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Laptop",
+        "px": 900,
+        "cols": 12
+      },
+      {
+        "name": "Desktop",
+        "px": 1200,
+        "cols": 12
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 1,
+    "className": "iot-fullscreen-page",
+    "visible": true,
+    "disabled": false
+  },
+  {
+    "id": "cfg_ui_group_hero",
+    "type": "ui-group",
+    "name": "Header & Kartu KPI Utama",
+    "page": "cfg_ui_page",
+    "width": 12,
+    "height": 1,
+    "order": 1,
+    "showTitle": false,
+    "className": "hero-transparent-group",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": true,
+    "tab": ""
+  },
+  {
+    "id": "cfg_ui_group_gauge_t",
+    "type": "ui-group",
+    "name": "🌡️ Meteran Suhu (°C)",
+    "page": "cfg_ui_page",
+    "width": 3,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "elevated-iot-group",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "cfg_ui_group_chart_t",
+    "type": "ui-group",
+    "name": "📈 Grafik Tren Suhu (°C)",
+    "page": "cfg_ui_page",
+    "width": 3,
+    "height": 1,
+    "order": 3,
+    "showTitle": true,
+    "className": "elevated-iot-group",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "cfg_ui_group_gauge_h",
+    "type": "ui-group",
+    "name": "💧 Meteran Kelembapan (%)",
+    "page": "cfg_ui_page",
+    "width": 3,
+    "height": 1,
+    "order": 4,
+    "showTitle": true,
+    "className": "elevated-iot-group",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "cfg_ui_group_chart_h",
+    "type": "ui-group",
+    "name": "📊 Grafik Tren Kelembapan (%)",
+    "page": "cfg_ui_page",
+    "width": 3,
+    "height": 1,
+    "order": 5,
+    "showTitle": true,
+    "className": "elevated-iot-group",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "node_ui_site_style",
+    "type": "ui-template",
+    "z": "tab_iot_dht11",
+    "group": "",
+    "page": "",
+    "ui": "cfg_ui_base",
+    "name": "Full-Screen Zero-Clip CSS",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');\n\nhtml, body, .v-application {\n    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;\n    background-color: #eef2f6 !important;\n    overflow-x: hidden !important;\n    overflow-y: auto !important;\n}\n\n/* Hilangkan batasan tinggi & scrollbar internal pada grup Hero + KPI */\n.hero-transparent-group,\n.hero-transparent-group > .v-card,\n.hero-transparent-group .v-card-text,\n.hero-transparent-group .nrdb-layout-group--grid,\n.nrdb-ui-widget.full-auto-template,\n.nrdb-ui-widget.nrdb-ui-template.full-auto-template {\n    display: block !important;\n    width: 100% !important;\n    height: auto !important;\n    min-height: 0 !important;\n    max-height: none !important;\n    overflow: visible !important;\n    grid-row-end: auto !important;\n    grid-template-rows: none !important;\n    background: transparent !important;\n    border: none !important;\n    box-shadow: none !important;\n    padding: 0 !important;\n}\n\n/* Desain kartu Gauge & Grafik bawah agar seragam dan tajam */\n.elevated-iot-group > .v-card {\n    border-radius: 14px !important;\n    border: 1px solid #dbe3ee !important;\n    background: #ffffff !important;\n    box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.06) !important;\n}\n\n.elevated-iot-group .v-card-title {\n    font-size: 0.92rem !important;\n    font-weight: 800 !important;\n    color: #0f172a !important;\n    padding: 10px 14px 8px 14px !important;\n    border-bottom: 1px solid #f1f5f9 !important;\n    line-height: 1.25 !important;\n}\n\n.elevated-iot-group .v-card-text {\n    padding: 10px 12px 12px 12px !important;\n}",
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "site:style",
+    "className": "",
+    "x": 160,
+    "y": 40,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "node_comment_header",
+    "type": "comment",
+    "z": "tab_iot_dht11",
+    "name": "1. Penerima MQTT & Kalkulasi Analitik (Min/Max/Avg, Heat Index, Dew Point)",
+    "info": "Menerima paket JSON dari ESP32 setiap 2 detik dan menghitung statistik sesi secara real-time.",
+    "x": 310,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "node_mqtt_in",
+    "type": "mqtt in",
+    "z": "tab_iot_dht11",
+    "name": "Subscribe ESP32 DHT11",
+    "topic": "iot/kuliah/mrazzan/esp32/dht11",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "cfg_mqtt_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 160,
+    "wires": [
+      [
+        "node_debug_raw",
+        "node_fn_parse"
+      ]
+    ]
+  },
+  {
+    "id": "node_debug_raw",
+    "type": "debug",
+    "z": "tab_iot_dht11",
+    "name": "JSON Masuk (ESP32)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 420,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "node_fn_parse",
+    "type": "function",
+    "z": "tab_iot_dht11",
+    "name": "Analitik & Statistik DHT11",
+    "func": "if (msg.action === 'reset') {\n    context.set('stats', null);\n    node.status({ fill: 'blue', shape: 'ring', text: 'Statistik di-reset' });\n    const emptyHero = {\n        payload: {\n            online: false,\n            valid: true,\n            temp: '--',\n            tempNum: 0,\n            hum: '--',\n            humNum: 0,\n            tempDelta: 0,\n            humDelta: 0,\n            minTemp: '--',\n            maxTemp: '--',\n            avgTemp: '--',\n            minHum: '--',\n            maxHum: '--',\n            avgHum: '--',\n            heatIndex: '--',\n            dewPoint: '--',\n            comfortLabel: 'Menunggu Data',\n            comfortDesc: 'Statistik di-reset. Menunggu data baru...',\n            comfortTone: 'neutral',\n            ip: 'Menunggu ESP32...',\n            topic: 'iot/kuliah/mrazzan/esp32/dht11',\n            count: 0,\n            time: new Date().toLocaleTimeString('id-ID')\n        }\n    };\n    return [null, null, emptyHero];\n}\n\nlet data = msg.payload;\nif (typeof data === 'string') {\n    try {\n        data = JSON.parse(data);\n    } catch (err) {\n        node.warn('Format JSON tidak valid: ' + msg.payload);\n        return null;\n    }\n}\n\nconst waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });\nlet stats = context.get('stats') || {\n    count: 0,\n    sumTemp: 0,\n    sumHum: 0,\n    minTemp: null,\n    maxTemp: null,\n    minHum: null,\n    maxHum: null,\n    lastTemp: null,\n    lastHum: null\n};\n\nif (!data || data.valid === false || data.temperature === undefined || data.humidity === undefined) {\n    node.status({ fill: 'red', shape: 'ring', text: 'Sensor Error (' + waktu + ')' });\n    const errHero = {\n        payload: {\n            online: true,\n            valid: false,\n            temp: stats.lastTemp !== null ? stats.lastTemp.toFixed(1) : '--',\n            tempNum: stats.lastTemp || 0,\n            hum: stats.lastHum !== null ? stats.lastHum.toFixed(1) : '--',\n            humNum: stats.lastHum || 0,\n            tempDelta: 0,\n            humDelta: 0,\n            minTemp: stats.minTemp !== null ? stats.minTemp.toFixed(1) : '--',\n            maxTemp: stats.maxTemp !== null ? stats.maxTemp.toFixed(1) : '--',\n            avgTemp: stats.count > 0 ? (stats.sumTemp / stats.count).toFixed(1) : '--',\n            minHum: stats.minHum !== null ? stats.minHum.toFixed(1) : '--',\n            maxHum: stats.maxHum !== null ? stats.maxHum.toFixed(1) : '--',\n            avgHum: stats.count > 0 ? (stats.sumHum / stats.count).toFixed(1) : '--',\n            heatIndex: '--',\n            dewPoint: '--',\n            comfortLabel: 'Sensor Error',\n            comfortDesc: 'Gagal baca DHT11! Cek kabel GPIO 4.',\n            comfortTone: 'danger',\n            ip: (data && data.ip) ? data.ip : 'ESP32',\n            topic: msg.topic || 'iot/kuliah/mrazzan/esp32/dht11',\n            count: stats.count,\n            time: waktu\n        }\n    };\n    return [null, null, errHero];\n}\n\nconst temp = Number(Number(data.temperature).toFixed(1));\nconst hum = Number(Number(data.humidity).toFixed(1));\nconst ip = data.ip || 'ESP32 (MQTT)';\n\nconst tempDelta = stats.lastTemp !== null ? Number((temp - stats.lastTemp).toFixed(1)) : 0;\nconst humDelta = stats.lastHum !== null ? Number((hum - stats.lastHum).toFixed(1)) : 0;\n\nstats.count += 1;\nstats.sumTemp += temp;\nstats.sumHum += hum;\nstats.minTemp = stats.minTemp === null ? temp : Math.min(stats.minTemp, temp);\nstats.maxTemp = stats.maxTemp === null ? temp : Math.max(stats.maxTemp, temp);\nstats.minHum = stats.minHum === null ? hum : Math.min(stats.minHum, hum);\nstats.maxHum = stats.maxHum === null ? hum : Math.max(stats.maxHum, hum);\nstats.lastTemp = temp;\nstats.lastHum = hum;\ncontext.set('stats', stats);\n\nconst a = 17.27;\nconst b = 237.7;\nconst alpha = ((a * temp) / (b + temp)) + Math.log(Math.max(hum, 1) / 100.0);\nconst dewPoint = Number(((b * alpha) / (a - alpha)).toFixed(1));\n\nconst tF = (temp * 9 / 5) + 32;\nlet hiF = 0.5 * (tF + 61.0 + ((tF - 68.0) * 1.2) + (hum * 0.094));\nif (hiF >= 80) {\n    hiF = -42.379 + 2.04901523 * tF + 10.14333127 * hum\n        - 0.22475541 * tF * hum - 0.00683783 * tF * tF\n        - 0.05481717 * hum * hum + 0.00122874 * tF * tF * hum\n        + 0.00085282 * tF * hum * hum - 0.00000199 * tF * tF * hum * hum;\n}\nconst heatIndex = Number((((hiF - 32) * 5) / 9).toFixed(1));\n\nlet comfortLabel = 'Nyaman & Ideal';\nlet comfortDesc = 'Suhu & kelembapan berada di zona nyaman.';\nlet comfortTone = 'good';\n\nif (temp >= 34 || heatIndex >= 37) {\n    comfortLabel = 'Panas & Gerah';\n    comfortDesc = 'Suhu terasa tinggi, nyalakan pendingin.';\n    comfortTone = 'danger';\n} else if (temp >= 30.5 || heatIndex >= 33) {\n    comfortLabel = 'Cukup Hangat';\n    comfortDesc = 'Udara hangat, jaga sirkulasi ruangan.';\n    comfortTone = 'warn';\n} else if (temp < 21) {\n    comfortLabel = 'Sejuk / Dingin';\n    comfortDesc = 'Suhu udara tergolong sejuk.';\n    comfortTone = 'cool';\n} else if (hum > 78) {\n    comfortLabel = 'Udara Lembap';\n    comfortDesc = 'Kelembapan tinggi, jaga ventilasi udara.';\n    comfortTone = 'cool';\n} else if (hum < 38) {\n    comfortLabel = 'Udara Kering';\n    comfortDesc = 'Kelembapan udara cukup rendah.';\n    comfortTone = 'warn';\n}\n\nnode.status({ fill: 'green', shape: 'dot', text: `${temp} °C | ${hum} % (${waktu})` });\n\nconst msgTemp = { topic: 'Suhu (°C)', payload: temp };\nconst msgHum = { topic: 'Kelembapan (%)', payload: hum };\nconst msgHero = {\n    payload: {\n        online: true,\n        valid: true,\n        temp: temp.toFixed(1),\n        tempNum: temp,\n        hum: hum.toFixed(1),\n        humNum: hum,\n        tempDelta: tempDelta,\n        humDelta: humDelta,\n        minTemp: stats.minTemp.toFixed(1),\n        maxTemp: stats.maxTemp.toFixed(1),\n        avgTemp: (stats.sumTemp / stats.count).toFixed(1),\n        minHum: stats.minHum.toFixed(1),\n        maxHum: stats.maxHum.toFixed(1),\n        avgHum: (stats.sumHum / stats.count).toFixed(1),\n        heatIndex: heatIndex.toFixed(1),\n        dewPoint: dewPoint.toFixed(1),\n        comfortLabel: comfortLabel,\n        comfortDesc: comfortDesc,\n        comfortTone: comfortTone,\n        ip: ip,\n        topic: msg.topic || 'iot/kuliah/mrazzan/esp32/dht11',\n        count: stats.count,\n        time: waktu\n    }\n};\n\nreturn [msgTemp, msgHum, msgHero];",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 200,
+    "wires": [
+      [
+        "node_ui_gauge_temp",
+        "node_ui_chart_temp"
+      ],
+      [
+        "node_ui_gauge_hum",
+        "node_ui_chart_hum"
+      ],
+      [
+        "node_ui_hero_cards"
+      ]
+    ]
+  },
+  {
+    "id": "node_ui_hero_cards",
+    "type": "ui-template",
+    "z": "tab_iot_dht11",
+    "group": "cfg_ui_group_hero",
+    "page": "",
+    "ui": "",
+    "name": "Full-Width Header & 4 Kartu KPI",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n    <div class=\"iot-top-wrapper\">\n        <!-- COMPACT SINGLE-ROW HERO BAR -->\n        <div class=\"iot-hero-bar\">\n            <div class=\"iot-hero-left\">\n                <div class=\"iot-title-group\">\n                    <span class=\"iot-status-pill\" :class=\"statusClass\">\n                        <span class=\"iot-pulse-dot\"></span>\n                        {{ statusText }}\n                    </span>\n                    <h1 class=\"iot-hero-title\">ESP32 Smart Environment Monitor</h1>\n                </div>\n                <div class=\"iot-meta-pills\">\n                    <span class=\"meta-chip\"><b>Sensor:</b> DHT11 (GPIO 4)</span>\n                    <span class=\"meta-chip\"><b>IP:</b> {{ d.ip }}</span>\n                    <span class=\"meta-chip\"><b>Update:</b> {{ d.time }}</span>\n                    <span class=\"meta-chip\"><b>Paket:</b> {{ d.count }}</span>\n                </div>\n            </div>\n            <div class=\"iot-hero-actions\">\n                <button class=\"iot-btn iot-btn-primary\" @click=\"send({ action: 'simulate' })\">\n                    ⚡ Simulasi Data\n                </button>\n                <button class=\"iot-btn iot-btn-ghost\" @click=\"send({ action: 'reset' })\">\n                    ↺ Reset\n                </button>\n                <button class=\"iot-btn iot-btn-ghost\" @click=\"toggleFull()\" title=\"Tampilan Layar Penuh\">\n                    ⛶ Fullscreen\n                </button>\n            </div>\n        </div>\n\n        <!-- 4 CRISP FULL-WIDTH KPI CARDS -->\n        <div class=\"iot-kpi-grid\">\n            <!-- CARD 1: SUHU -->\n            <div class=\"iot-kpi-card kpi-temp\">\n                <div class=\"kpi-top\">\n                    <div class=\"kpi-title-wrap\">\n                        <span class=\"kpi-icon icon-temp\">🌡️</span>\n                        <span class=\"kpi-label\">SUHU UDARA</span>\n                    </div>\n                    <span class=\"kpi-delta\" :class=\"deltaClass(d.tempDelta)\">\n                        {{ formatDelta(d.tempDelta, '°C') }}\n                    </span>\n                </div>\n                <div class=\"kpi-main\">\n                    <span class=\"kpi-value\">{{ d.temp }}</span>\n                    <span class=\"kpi-unit\">°C</span>\n                </div>\n                <div class=\"kpi-bar-track\">\n                    <div class=\"kpi-bar-fill fill-temp\" :style=\"{ width: tempPercent + '%' }\"></div>\n                </div>\n                <div class=\"kpi-footer\">\n                    <span>Min: <b>{{ d.minTemp }}°</b></span>\n                    <span>Rata²: <b>{{ d.avgTemp }}°</b></span>\n                    <span>Max: <b>{{ d.maxTemp }}°</b></span>\n                </div>\n            </div>\n\n            <!-- CARD 2: KELEMBAPAN -->\n            <div class=\"iot-kpi-card kpi-hum\">\n                <div class=\"kpi-top\">\n                    <div class=\"kpi-title-wrap\">\n                        <span class=\"kpi-icon icon-hum\">💧</span>\n                        <span class=\"kpi-label\">KELEMBAPAN (RH)</span>\n                    </div>\n                    <span class=\"kpi-delta\" :class=\"deltaClass(d.humDelta)\">\n                        {{ formatDelta(d.humDelta, '%') }}\n                    </span>\n                </div>\n                <div class=\"kpi-main\">\n                    <span class=\"kpi-value\">{{ d.hum }}</span>\n                    <span class=\"kpi-unit\">%</span>\n                </div>\n                <div class=\"kpi-bar-track\">\n                    <div class=\"kpi-bar-fill fill-hum\" :style=\"{ width: humPercent + '%' }\"></div>\n                </div>\n                <div class=\"kpi-footer\">\n                    <span>Min: <b>{{ d.minHum }}%</b></span>\n                    <span>Rata²: <b>{{ d.avgHum }}%</b></span>\n                    <span>Max: <b>{{ d.maxHum }}%</b></span>\n                </div>\n            </div>\n\n            <!-- CARD 3: HEAT INDEX & KENYAMANAN -->\n            <div class=\"iot-kpi-card kpi-comfort\">\n                <div class=\"kpi-top\">\n                    <div class=\"kpi-title-wrap\">\n                        <span class=\"kpi-icon icon-comfort\">✨</span>\n                        <span class=\"kpi-label\">TERASA SEPERTI</span>\n                    </div>\n                    <span class=\"kpi-badge\" :class=\"'tone-' + d.comfortTone\">\n                        {{ d.comfortLabel }}\n                    </span>\n                </div>\n                <div class=\"kpi-main\">\n                    <span class=\"kpi-value\">{{ d.heatIndex }}</span>\n                    <span class=\"kpi-unit\">°C</span>\n                </div>\n                <div class=\"kpi-subtext\">{{ d.comfortDesc }}</div>\n                <div class=\"kpi-footer\">\n                    <span>Titik Embun (Dew Point): <b>{{ d.dewPoint }} °C</b></span>\n                </div>\n            </div>\n\n            <!-- CARD 4: STATUS & TELEMETRI MQTT -->\n            <div class=\"iot-kpi-card kpi-device\">\n                <div class=\"kpi-top\">\n                    <div class=\"kpi-title-wrap\">\n                        <span class=\"kpi-icon icon-device\">📡</span>\n                        <span class=\"kpi-label\">TELEMETRI MQTT</span>\n                    </div>\n                    <span class=\"kpi-badge\" :class=\"d.valid ? 'tone-good' : 'tone-danger'\">\n                        {{ d.valid ? 'Sensor Normal' : 'Sensor Error' }}\n                    </span>\n                </div>\n                <div class=\"kpi-main\">\n                    <span class=\"kpi-value\">{{ d.count }}</span>\n                    <span class=\"kpi-unit\">paket data</span>\n                </div>\n                <div class=\"kpi-subtext mono-topic\" :title=\"d.topic\">{{ d.topic }}</div>\n                <div class=\"kpi-footer\">\n                    <span>Broker: <b>HiveMQ</b></span>\n                    <span>Interval: <b>2.0 dtk</b></span>\n                </div>\n            </div>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    computed: {\n        d() {\n            const p = (this.msg && this.msg.payload && typeof this.msg.payload === 'object') ? this.msg.payload : {};\n            return {\n                online: p.online ?? false,\n                valid: p.valid ?? true,\n                temp: p.temp ?? '--',\n                tempNum: Number(p.tempNum ?? 0),\n                hum: p.hum ?? '--',\n                humNum: Number(p.humNum ?? 0),\n                tempDelta: Number(p.tempDelta ?? 0),\n                humDelta: Number(p.humDelta ?? 0),\n                minTemp: p.minTemp ?? '--',\n                maxTemp: p.maxTemp ?? '--',\n                avgTemp: p.avgTemp ?? '--',\n                minHum: p.minHum ?? '--',\n                maxHum: p.maxHum ?? '--',\n                avgHum: p.avgHum ?? '--',\n                heatIndex: p.heatIndex ?? '--',\n                dewPoint: p.dewPoint ?? '--',\n                comfortLabel: p.comfortLabel ?? 'Menunggu Data',\n                comfortDesc: p.comfortDesc ?? 'Klik Simulasi Data atau nyalakan ESP32.',\n                comfortTone: p.comfortTone ?? 'neutral',\n                ip: p.ip ?? 'Menunggu ESP32...',\n                topic: p.topic ?? 'iot/kuliah/mrazzan/esp32/dht11',\n                count: p.count ?? 0,\n                time: p.time ?? '--:--:--'\n            };\n        },\n        statusClass() {\n            if (!this.d.valid) return 'pill-error';\n            return this.d.online ? 'pill-online' : 'pill-waiting';\n        },\n        statusText() {\n            if (!this.d.valid) return 'SENSOR ERROR';\n            return this.d.online ? 'LIVE • MQTT' : 'MENUNGGU';\n        },\n        tempPercent() {\n            return Math.min(100, Math.max(0, (this.d.tempNum / 50) * 100));\n        },\n        humPercent() {\n            return Math.min(100, Math.max(0, this.d.humNum));\n        }\n    },\n    methods: {\n        formatDelta(val, unit) {\n            if (!val || val === 0) return '● Stabil';\n            return (val > 0 ? `▲ +${val} ${unit}` : `▼ ${val} ${unit}`);\n        },\n        deltaClass(val) {\n            if (!val || val === 0) return 'delta-flat';\n            return val > 0 ? 'delta-up' : 'delta-down';\n        },\n        toggleFull() {\n            if (!document.fullscreenElement) {\n                document.documentElement.requestFullscreen().catch(() => {});\n            } else {\n                document.exitFullscreen().catch(() => {});\n            }\n        }\n    }\n}\n</script>\n\n<style scoped>\n.iot-top-wrapper {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n    width: 100%;\n}\n\n.iot-hero-bar {\n    border-radius: 14px;\n    background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);\n    color: #ffffff;\n    padding: 13px 20px;\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.28);\n}\n\n.iot-hero-left {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 14px;\n}\n\n.iot-title-group {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n\n.iot-hero-title {\n    font-size: 1.2rem;\n    font-weight: 800;\n    margin: 0;\n    color: #ffffff;\n    letter-spacing: -0.02em;\n    white-space: nowrap;\n}\n\n.iot-status-pill {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    padding: 4px 10px;\n    border-radius: 999px;\n    font-size: 0.7rem;\n    font-weight: 800;\n    letter-spacing: 0.04em;\n    white-space: nowrap;\n}\n\n.pill-online {\n    background: rgba(16, 185, 129, 0.24);\n    color: #6ee7b7;\n    border: 1px solid rgba(52, 211, 153, 0.5);\n}\n\n.pill-waiting {\n    background: rgba(245, 158, 11, 0.24);\n    color: #fcd34d;\n    border: 1px solid rgba(251, 191, 36, 0.5);\n}\n\n.pill-error {\n    background: rgba(239, 68, 68, 0.28);\n    color: #fca5a5;\n    border: 1px solid rgba(248, 113, 113, 0.55);\n}\n\n.iot-pulse-dot {\n    width: 7px;\n    height: 7px;\n    border-radius: 50%;\n    background: currentColor;\n    box-shadow: 0 0 8px currentColor;\n    animation: iotPulse 1.8s infinite ease-in-out;\n}\n\n@keyframes iotPulse {\n    0%, 100% { transform: scale(1); opacity: 1; }\n    50% { transform: scale(1.35); opacity: 0.55; }\n}\n\n.iot-meta-pills {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 7px;\n}\n\n.meta-chip {\n    background: rgba(15, 23, 42, 0.36);\n    border: 1px solid rgba(255, 255, 255, 0.15);\n    padding: 4px 10px;\n    border-radius: 8px;\n    font-size: 0.75rem;\n    color: #e0f2fe;\n    white-space: nowrap;\n}\n\n.meta-chip b {\n    color: #93c5fd;\n    font-weight: 700;\n}\n\n.iot-hero-actions {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n}\n\n.iot-btn {\n    cursor: pointer;\n    border: none;\n    border-radius: 9px;\n    padding: 7px 13px;\n    font-size: 0.78rem;\n    font-weight: 700;\n    transition: all 0.15s ease;\n    white-space: nowrap;\n}\n\n.iot-btn-primary {\n    background: #ffffff;\n    color: #0f172a;\n    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);\n}\n\n.iot-btn-primary:hover {\n    background: #f0f9ff;\n    transform: translateY(-1px);\n}\n\n.iot-btn-ghost {\n    background: rgba(255, 255, 255, 0.14);\n    color: #ffffff;\n    border: 1px solid rgba(255, 255, 255, 0.25);\n}\n\n.iot-btn-ghost:hover {\n    background: rgba(255, 255, 255, 0.24);\n    transform: translateY(-1px);\n}\n\n/* 4 KPI CARDS GRID */\n.iot-kpi-grid {\n    display: grid;\n    grid-template-columns: repeat(4, minmax(0, 1fr));\n    gap: 12px;\n}\n\n@media (max-width: 960px) {\n    .iot-kpi-grid {\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n    }\n}\n\n@media (max-width: 560px) {\n    .iot-kpi-grid {\n        grid-template-columns: 1fr;\n    }\n}\n\n.iot-kpi-card {\n    background: #ffffff;\n    border-radius: 14px;\n    padding: 14px 16px;\n    border: 1px solid #dbe3ee;\n    box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.06);\n    position: relative;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n}\n\n.iot-kpi-card::before {\n    content: '';\n    position: absolute;\n    top: 0;\n    left: 0;\n    right: 0;\n    height: 4px;\n}\n\n.kpi-temp::before { background: linear-gradient(90deg, #f97316, #ef4444); }\n.kpi-hum::before { background: linear-gradient(90deg, #06b6d4, #0284c7); }\n.kpi-comfort::before { background: linear-gradient(90deg, #10b981, #059669); }\n.kpi-device::before { background: linear-gradient(90deg, #6366f1, #8b5cf6); }\n\n.kpi-top {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 6px;\n    margin-bottom: 6px;\n}\n\n.kpi-title-wrap {\n    display: flex;\n    align-items: center;\n    gap: 7px;\n}\n\n.kpi-icon {\n    width: 30px;\n    height: 30px;\n    border-radius: 8px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 0.98rem;\n}\n\n.icon-temp { background: #fff7ed; }\n.icon-hum { background: #ecfeff; }\n.icon-comfort { background: #ecfdf5; }\n.icon-device { background: #eef2ff; }\n\n.kpi-label {\n    font-size: 0.74rem;\n    font-weight: 800;\n    color: #475569;\n    letter-spacing: 0.03em;\n}\n\n.kpi-delta, .kpi-badge {\n    font-size: 0.7rem;\n    font-weight: 800;\n    padding: 3px 9px;\n    border-radius: 999px;\n    white-space: nowrap;\n}\n\n.delta-flat { background: #f1f5f9; color: #64748b; }\n.delta-up { background: #fef2f2; color: #dc2626; }\n.delta-down { background: #eff6ff; color: #2563eb; }\n\n.tone-good { background: #dcfce7; color: #15803d; }\n.tone-warn { background: #fef3c7; color: #b45309; }\n.tone-danger { background: #fee2e2; color: #b91c1c; }\n.tone-cool { background: #e0f2fe; color: #0369a1; }\n.tone-neutral { background: #f1f5f9; color: #475569; }\n\n.kpi-main {\n    display: flex;\n    align-items: baseline;\n    gap: 5px;\n    margin: 2px 0 8px 0;\n}\n\n.kpi-value {\n    font-size: 2.05rem;\n    font-weight: 800;\n    color: #0f172a;\n    letter-spacing: -0.03em;\n    line-height: 1.05;\n}\n\n.kpi-unit {\n    font-size: 0.92rem;\n    font-weight: 700;\n    color: #64748b;\n}\n\n.kpi-bar-track {\n    width: 100%;\n    height: 6px;\n    background: #eef2f6;\n    border-radius: 999px;\n    overflow: hidden;\n    margin-bottom: 8px;\n}\n\n.kpi-bar-fill {\n    height: 100%;\n    border-radius: 999px;\n    transition: width 0.45s ease;\n}\n\n.fill-temp { background: linear-gradient(90deg, #38bdf8 0%, #10b981 45%, #f59e0b 75%, #ef4444 100%); }\n.fill-hum { background: linear-gradient(90deg, #38bdf8, #0284c7); }\n\n.kpi-subtext {\n    font-size: 0.74rem;\n    color: #475569;\n    margin-bottom: 8px;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.mono-topic {\n    font-family: Consolas, monospace;\n    background: #f8fafc;\n    border: 1px solid #e2e8f0;\n    border-radius: 5px;\n    padding: 2px 6px;\n    font-size: 0.7rem;\n}\n\n.kpi-footer {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    padding-top: 7px;\n    border-top: 1px dashed #e2e8f0;\n    font-size: 0.75rem;\n    color: #64748b;\n}\n\n.kpi-footer b {\n    color: #0f172a;\n    font-weight: 800;\n}\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "full-auto-template",
+    "x": 770,
+    "y": 240,
+    "wires": [
+      [
+        "node_switch_hero_action"
+      ]
+    ]
+  },
+  {
+    "id": "node_switch_hero_action",
+    "type": "switch",
+    "z": "tab_iot_dht11",
+    "name": "Aksi Tombol Dashboard",
+    "property": "action",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "simulate",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "reset",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 1040,
+    "y": 240,
+    "wires": [
+      [
+        "node_fn_sim_gen"
+      ],
+      [
+        "node_fn_parse"
+      ]
+    ]
+  },
+  {
+    "id": "node_ui_gauge_temp",
+    "type": "ui-gauge",
+    "z": "tab_iot_dht11",
+    "name": "Gauge Suhu",
+    "group": "cfg_ui_group_gauge_t",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 3,
+    "height": 7,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Skala 0°C – 50°C",
+    "alwaysShowTitle": true,
+    "floatingTitlePosition": "top-left",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "color": "#0ea5e9",
+        "from": "0",
+        "text": "Sejuk",
+        "textType": "str"
+      },
+      {
+        "color": "#10b981",
+        "from": "21",
+        "text": "Nyaman",
+        "textType": "str"
+      },
+      {
+        "color": "#f59e0b",
+        "from": "30.5",
+        "text": "Hangat",
+        "textType": "str"
+      },
+      {
+        "color": "#ef4444",
+        "from": "34",
+        "text": "Panas",
+        "textType": "str"
+      }
+    ],
+    "min": 0,
+    "max": 50,
+    "sizeThickness": 20,
+    "sizeGap": 4,
+    "sizeKeyThickness": 7,
+    "styleRounded": true,
+    "styleGlow": true,
+    "className": "",
+    "x": 750,
+    "y": 100,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "node_ui_chart_temp",
+    "type": "ui-chart",
+    "z": "tab_iot_dht11",
+    "group": "cfg_ui_group_chart_t",
+    "name": "Grafik Suhu",
+    "label": "",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": null,
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "{HH}:{mm}:{ss}",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "°C",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "18",
+    "ymax": "42",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 3,
+    "showLegend": false,
+    "removeOlder": 15,
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#ef4444",
+      "#0284c7",
+      "#f59e0b",
+      "#10b981",
+      "#6366f1",
+      "#D62728",
+      "#FF9896",
+      "#9467BD",
+      "#C5B0D5"
+    ],
+    "textColor": [
+      "#475569"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e2e8f0"
+    ],
+    "gridColorDefault": true,
+    "width": 3,
+    "height": 7,
+    "className": "",
+    "interpolation": "smooth",
+    "x": 750,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "node_ui_gauge_hum",
+    "type": "ui-gauge",
+    "z": "tab_iot_dht11",
+    "name": "Gauge Kelembapan",
+    "group": "cfg_ui_group_gauge_h",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 3,
+    "height": 7,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Skala 0% – 100% RH",
+    "alwaysShowTitle": true,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "color": "#f59e0b",
+        "from": "0",
+        "text": "Kering",
+        "textType": "str"
+      },
+      {
+        "color": "#10b981",
+        "from": "40",
+        "text": "Ideal",
+        "textType": "str"
+      },
+      {
+        "color": "#0284c7",
+        "from": "75",
+        "text": "Lembap",
+        "textType": "str"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 20,
+    "sizeGap": 4,
+    "sizeKeyThickness": 7,
+    "styleRounded": true,
+    "styleGlow": true,
+    "className": "",
+    "x": 770,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "node_ui_chart_hum",
+    "type": "ui-chart",
+    "z": "tab_iot_dht11",
+    "group": "cfg_ui_group_chart_h",
+    "name": "Grafik Kelembapan",
+    "label": "",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": null,
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "{HH}:{mm}:{ss}",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "%",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "20",
+    "ymax": "100",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 3,
+    "showLegend": false,
+    "removeOlder": 15,
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0284c7",
+      "#ef4444",
+      "#10b981",
+      "#f59e0b",
+      "#6366f1",
+      "#D62728",
+      "#FF9896",
+      "#9467BD",
+      "#C5B0D5"
+    ],
+    "textColor": [
+      "#475569"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e2e8f0"
+    ],
+    "gridColorDefault": true,
+    "width": 3,
+    "height": 7,
+    "className": "",
+    "interpolation": "smooth",
+    "x": 770,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "node_comment_sim",
+    "type": "comment",
+    "z": "tab_iot_dht11",
+    "name": "2. Generator Data Simulasi MQTT",
+    "info": "Mengirimkan paket JSON realistis ke broker MQTT untuk menguji tampilan Dashboard.",
+    "x": 240,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "node_inject_sim",
+    "type": "inject",
+    "z": "tab_iot_dht11",
+    "name": "Kirim Data Simulasi",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 410,
+    "wires": [
+      [
+        "node_fn_sim_gen"
+      ]
+    ]
+  },
+  {
+    "id": "node_fn_sim_gen",
+    "type": "function",
+    "z": "tab_iot_dht11",
+    "name": "Buat JSON DHT11 Realistis",
+    "func": "let prevT = context.get('simT') || 28.2;\nlet prevH = context.get('simH') || 64.5;\n\nlet nextT = prevT + (Math.random() * 1.6 - 0.75);\nlet nextH = prevH + (Math.random() * 3.6 - 1.75);\n\nnextT = Math.min(35.0, Math.max(23.0, nextT));\nnextH = Math.min(85.0, Math.max(45.0, nextH));\n\ncontext.set('simT', nextT);\ncontext.set('simH', nextH);\n\nmsg.payload = {\n    temperature: Number(nextT.toFixed(1)),\n    humidity: Number(nextH.toFixed(1)),\n    valid: true,\n    ip: 'Simulasi-MQTT'\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 410,
+    "wires": [
+      [
+        "node_mqtt_out_sim"
+      ]
+    ]
+  },
+  {
+    "id": "node_mqtt_out_sim",
+    "type": "mqtt out",
+    "z": "tab_iot_dht11",
+    "name": "Publish Simulasi ke MQTT",
+    "topic": "iot/kuliah/mrazzan/esp32/dht11",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "cfg_mqtt_hivemq",
+    "x": 700,
+    "y": 410,
+    "wires": []
+  }
+]
